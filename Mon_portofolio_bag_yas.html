@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MON PORTFOLIO — Yasmine Baganne</title>
+  <!-- Polices Google non-bloquantes avec fallbacks système immédiats -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" />
+
+  <style>
+    /* =====================================================================
+       1. VARIABLES, RESET & GARANTIE DE RENDU IMMÉDIAT
+       ===================================================================== */
+    :root {
+      --bg-stone: #f2eee9;
+      --bg-sand: #eae5df;
+      --bg-linen: #f8f5f0;
+      --bg-cv-studio: #e5dfd8;
+      --border-warm: #d7cfc4;
+      --bg-black: #070707;
+      --bg-white: #ffffff;
+
+      --ink: #171412;
+      --ink-muted: #5a5047;
+
+      --navy: #1B3F6B;
+      --navy-soft: rgba(27, 63, 107, 0.10);
+      --navy-light: #72a4df;
+
+      --teal: #2C6660;
+      --teal-soft: rgba(44, 102, 96, 0.11);
+      --teal-light: #64b8ad;
+
+      --terracotta: #A65A3E;
+      --terracotta-soft: rgba(166, 90, 62, 0.11);
+      --terracotta-light: #db8c6e;
+
+      --bronze: #7A5438;
+      --bronze-soft: rgba(122, 84, 56, 0.11);
+      --bronze-light: #cfa885;
+
+      --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Courier New', monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --container-max: 1220px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #f2eee9;
+      color: #171412;
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Visibilité immédiate garantie sans JS */
+    #portfolio-view {
+      display: block;
+    }
+
+    #cv-view {
+      display: none;
+    }
+
+    #cv-view.is-active {
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2.5rem;
+      }
+    }
+
+    .eyebrow {
+      margin: 0 0 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .band {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .band-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =====================================================================
+       2. BARRE DE PROGRESSION & NAVIGATION FIXE
+       ===================================================================== */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 300;
+      background: linear-gradient(90deg, #1B3F6B, #2C6660, #A65A3E);
+      transition: width 0.08s linear;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      background: rgba(242, 238, 233, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122, 84, 56, 0.16);
+      color: var(--ink);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      box-shadow: 0 0 0 4px rgba(27, 63, 107, 0.16);
+      flex-shrink: 0;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-desktop a {
+      opacity: 0.82;
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-desktop a:hover {
+      opacity: 1;
+      color: var(--bronze);
+    }
+
+    .nav-desktop a.nav-cv-tab {
+      padding: 0.42rem 1rem;
+      border: 1.5px solid var(--navy);
+      border-radius: var(--radius-pill);
+      color: var(--navy);
+      opacity: 1;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .nav-desktop a.nav-cv-tab:hover,
+    .nav-desktop a.nav-cv-tab.is-active {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    @media (min-width: 820px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none !important;
+      }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(122, 84, 56, 0.28);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      z-index: 240;
+      background: var(--bg-stone);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 1rem 1.25rem 1.35rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 18px 36px -18px rgba(23, 20, 18, 0.18);
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      background: rgba(122, 84, 56, 0.08);
+    }
+
+    .mobile-menu a.nav-cv-tab {
+      background: var(--navy);
+      color: #ffffff;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       3. SECTION HÉRO (#f2eee9)
+       ===================================================================== */
+    .hero {
+      background-color: var(--bg-stone);
+      padding: 120px 0 76px;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(2.8rem, 7vw, 6.1rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .hero-role {
+      margin: 0.65rem 0 1.9rem;
+      font-family: var(--font-sans);
+      font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .avail-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .avail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-warm);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: all 0.25s var(--ease);
+    }
+
+    .avail-btn .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .avail-btn[data-mode="contrat"] .dot { background-color: var(--navy); }
+    .avail-btn[data-mode="stage"] .dot { background-color: var(--teal); }
+
+    .avail-btn[data-mode="contrat"].is-active {
+      background-color: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 12px 26px -12px rgba(27, 63, 107, 0.55);
+    }
+
+    .avail-btn[data-mode="stage"].is-active {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 12px 26px -12px rgba(44, 102, 96, 0.55);
+    }
+
+    .avail-btn.is-active .dot {
+      background-color: #ffffff;
+    }
+
+    .speech-card {
+      max-width: 780px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-warm);
+      border-left: 5px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.7rem;
+      box-shadow: 0 20px 44px -28px rgba(23, 20, 18, 0.22);
+      transition: border-color 0.25s ease;
+    }
+
+    .speech-text {
+      margin: 0 0 1.15rem;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #29231f;
+    }
+
+    .speech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .speech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.72rem;
+      border-radius: var(--radius-pill);
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .speech-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background-color: var(--navy);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.66rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-warm);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--bronze);
+      background: var(--bg-linen);
+    }
+
+    /* =====================================================================
+       4. SECTION 01 — PROJETS SÉLECTIONNÉS (#f2eee9)
+       ===================================================================== */
+    .projects-section {
+      background-color: var(--bg-stone);
+      padding: 72px 0 96px;
+      border-top: 1px solid rgba(122, 84, 56, 0.14);
+    }
+
+    .projects-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-warm);
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--bronze);
+      color: var(--ink);
+    }
+
+    .filter-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 760px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px -26px rgba(23, 20, 18, 0.26);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-visual {
+      position: relative;
+      height: 192px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .project-year {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.24rem 0.62rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.45rem 1.5rem 1.55rem;
+    }
+
+    .project-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.45rem;
+    }
+
+    .project-title {
+      margin: 0 0 0.6rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+    }
+
+    .project-desc {
+      margin: 0 0 1.15rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--bg-stone);
+      color: var(--ink-muted);
+    }
+
+    .project-open-link {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: none;
+      background: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    /* =====================================================================
+       5. SECTION 02 — COMPÉTENCES (#070707 NOIR PROFOND)
+       ===================================================================== */
+    .skills-section {
+      background-color: var(--bg-black);
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(27, 63, 107, 0.22), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(166, 90, 62, 0.18), transparent 34%),
+        radial-gradient(circle at 72% 88%, rgba(44, 102, 96, 0.18), transparent 38%);
+      color: #f5f2ee;
+      padding: 96px 0;
+    }
+
+    .skills-accordion {
+      margin-top: 2.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .skill-row {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .skill-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.45rem 0.25rem;
+      background: none;
+      border: none;
+      color: #f5f2ee;
+      text-align: left;
+    }
+
+    .skill-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .skill-num {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--row-accent, #cfa885);
+    }
+
+    .skill-title {
+      font-size: clamp(1.15rem, 2.3vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .skill-plus {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      color: var(--row-accent, #cfa885);
+      transition: transform 0.25s ease;
+    }
+
+    .skill-row.is-open .skill-plus {
+      transform: rotate(45deg);
+    }
+
+    .skill-panel {
+      display: none;
+      padding: 0 0 1.6rem 2.35rem;
+    }
+
+    .skill-row.is-open .skill-panel {
+      display: block;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.42rem 0.92rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f5f2ee;
+      box-shadow: 0 0 18px -6px var(--row-accent, transparent);
+    }
+
+    /* =====================================================================
+       6. SECTION 03 — PARCOURS (#eae5df SABLE CHAUD)
+       ===================================================================== */
+    .journey-section {
+      background-color: var(--bg-sand);
+      padding: 96px 0 80px;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      margin-top: 2.75rem;
+    }
+
+    @media (min-width: 960px) {
+      .journey-grid {
+        grid-template-columns: 0.92fr 1.18fr;
+        gap: 3.25rem;
+      }
+    }
+
+    .group-heading {
+      margin: 0 0 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--bg-linen);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: calc(-1.5rem - 7px);
+      top: 1.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--bg-sand);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.3rem 0.75rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+
+    .card-place {
+      margin: 0.25rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .exp-card {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-list {
+      margin: 0.85rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.91rem;
+      color: #312b26;
+    }
+
+    .exp-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .engage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 760px) {
+      .engage-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .engage-card {
+      background: var(--bg-linen);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .engage-card h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .marquee-wrap {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .marquee-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       7. SECTION 04 — FOOTER CONTACT (#ffffff + AQUARELLE)
+       ===================================================================== */
+    .footer-section {
+      background-color: var(--bg-white);
+      padding: 96px 0 42px;
+      border-top: 1px solid rgba(23, 20, 18, 0.08);
+    }
+
+    .footer-title {
+      margin: 0 0 1.25rem;
+      font-size: clamp(2.1rem, 5vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      max-width: 720px;
+    }
+
+    .footer-reminder {
+      margin: 0 0 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-email {
+      font-size: clamp(1.05rem, 2.5vw, 1.7rem);
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 2px solid rgba(27, 63, 107, 0.25);
+      word-break: break-word;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 3rem;
+    }
+
+    .footer-meta a:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(23, 20, 18, 0.10);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* =====================================================================
+       8. VUE DÉDIÉE "MON CV" — FEUILLE A4 + TOGGLE FR / EN
+       ===================================================================== */
+    .cv-view {
+      background-color: var(--bg-cv-studio);
+      min-height: 100vh;
+      padding: 94px 0 64px;
+    }
+
+    .cv-toolbar {
+      max-width: 210mm;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1.5px solid var(--border-warm);
+      box-shadow: 0 6px 18px -12px rgba(23, 20, 18, 0.25);
+    }
+
+    .lang-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.42rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.is-active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Feuille A4 réaliste */
+    .cv-sheet {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #171412;
+      border-top: 6px solid var(--navy);
+      border-radius: 6px;
+      box-shadow: 0 28px 60px -24px rgba(23, 20, 18, 0.30);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .cv-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      flex: 1;
+    }
+
+    @media (min-width: 720px) {
+      .cv-layout {
+        grid-template-columns: 33% 67%;
+      }
+    }
+
+    .cv-sidebar {
+      background: #f6f3ef;
+      padding: 1.85rem 1.45rem;
+      border-right: 1px solid #e4ddd3;
+    }
+
+    .cv-main {
+      padding: 1.85rem 1.8rem;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .cv-role {
+      margin: 0.22rem 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+    }
+
+    .cv-contact-line {
+      margin-top: 0.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .cv-profile {
+      margin: 0.95rem 0 1.25rem;
+      padding: 0.72rem 0.9rem;
+      background: #f6f3ef;
+      border-left: 3px solid var(--navy);
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: #29231f;
+    }
+
+    .cv-sec {
+      margin-bottom: 1.15rem;
+    }
+
+    .cv-sec:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-sec-title {
+      margin: 0 0 0.55rem;
+      padding-bottom: 0.22rem;
+      border-bottom: 1.5px solid #d7cfc4;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .cv-item {
+      margin-bottom: 0.72rem;
+    }
+
+    .cv-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.2rem 0.5rem;
+    }
+
+    .cv-item-title {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #171412;
+      line-height: 1.3;
+    }
+
+    .cv-item-date {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+
+    .cv-item-sub {
+      margin: 0.08rem 0 0.18rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .cv-bullets {
+      margin: 0.18rem 0 0;
+      padding-left: 1rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #29231f;
+    }
+
+    .cv-bullets li {
+      margin-bottom: 0.18rem;
+    }
+
+    .cv-skill-label {
+      margin: 0 0 0.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .cv-skill-val {
+      margin: 0 0 0.52rem;
+      font-size: 0.77rem;
+      line-height: 1.4;
+      color: #29231f;
+    }
+
+    /* =====================================================================
+       9. TIROIR D'ÉTUDE DE CAS + MINI-DÉMOS CANVAS
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: rgba(15, 13, 11, 0.56);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 640px;
+      height: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      overflow-y: auto;
+      padding: 1.75rem 1.65rem 2.5rem;
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.24);
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-stone);
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .demo-box {
+      margin-top: 1.4rem;
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-warm);
+      background: var(--bg-linen);
+    }
+
+    .demo-kicker {
+      margin: 0 0 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+    }
+
+    .demo-canvas {
+      width: 100%;
+      height: 220px;
+      display: block;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-warm);
+      touch-action: none;
+    }
+
+    .demo-controls {
+      margin-top: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .demo-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-warm);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .demo-btn.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      display: none;
+    }
+
+    .toast.is-show {
+      display: block;
+    }
+
+    /* =====================================================================
+       10. IMPRESSION A4 PROPRE (@media print)
+       ===================================================================== */
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .progress-bar,
+      .site-header,
+      .mobile-menu,
+      .drawer-backdrop,
+      .toast,
+      .cv-toolbar,
+      .bg-canvas {
+        display: none !important;
+      }
+
+      body.printing-cv #portfolio-view {
+        display: none !important;
+      }
+
+      body.printing-cv #cv-view,
+      #cv-view.is-active {
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #cv-view .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .cv-sheet {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid;
+      }
+
+      .cv-layout {
+        grid-template-columns: 33% 67% !important;
+      }
+
+      .cv-sidebar {
+        background: #f6f3ef !important;
+        padding: 14mm 7mm !important;
+      }
+
+      .cv-main {
+        padding: 14mm 9mm !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de progression de lecture -->
+  <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+
+  <!-- En-tête fixe -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#accueil" class="brand" id="brandHome" data-view="portfolio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>MON PORTFOLIO</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigation principale">
+        <a href="#projets" data-view="portfolio">Projets</a>
+        <a href="#competences" data-view="portfolio">Compétences</a>
+        <a href="#parcours" data-view="portfolio">Parcours</a>
+        <a href="#contact" data-view="portfolio">Contact</a>
+        <a href="#cv" id="navCvDesktop" class="nav-cv-tab" data-view="cv">Mon CV</a>
+      </nav>
+
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Navigation mobile">
+    <a href="#projets" data-view="portfolio">Projets</a>
+    <a href="#competences" data-view="portfolio">Compétences</a>
+    <a href="#parcours" data-view="portfolio">Parcours</a>
+    <a href="#contact" data-view="portfolio">Contact</a>
+    <a href="#cv" id="navCvMobile" class="nav-cv-tab" data-view="cv">Mon CV</a>
+  </nav>
+
+  <!-- ===================================================================
+       VUE 1 : PORTFOLIO PRINCIPAL (VISIBLE IMMÉDIATEMENT)
+       =================================================================== -->
+  <main id="portfolio-view">
+
+    <!-- 1. SECTION HÉRO (#f2eee9) -->
+    <section id="accueil" class="band hero">
+      <canvas id="heroCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="container band-content">
+        <p class="hero-eyebrow">ISEN Brest · 2e année du cycle ingénieur</p>
+        <h1 class="hero-name">Yasmine Baganne</h1>
+        <p class="hero-role">Élève ingénieure</p>
+
+        <!-- Deux boutons interactifs de disponibilité -->
+        <div class="avail-tabs" role="tablist" aria-label="Disponibilités">
+          <button
+            id="btnContrat"
+            type="button"
+            class="avail-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-mode="contrat"
+          >
+            <span class="dot" aria-hidden="true"></span>
+            <span>Contrat professionnel · Dernière année</span>
+          </button>
+
+          <button
+            id="btnStage"
+            type="button"
+            class="avail-btn"
+            role="tab"
+            aria-selected="false"
+            data-mode="stage"
+          >
+            <span class="dot" aria-hidden="true"></span>
+            <span>Disponible · Stage à l'étranger · 3 à 4 mois</span>
+          </button>
+        </div>
+
+        <!-- Carte de speech dynamique -->
+        <div id="speechCard" class="speech-card" role="tabpanel">
+          <p id="speechText" class="speech-text">
+            Je suis élève de deuxième année du cycle ingénieur à l'ISEN de Brest et je recherche un contrat professionnel pour ma dernière année. Curieuse, impliquée et orientée solutions, je souhaite intégrer une équipe dynamique afin de développer mes compétences techniques et humaines.
+          </p>
+          <div id="speechTags" class="speech-tags">
+            <span class="speech-tag">Cycle ingénieur 2026–2027</span>
+            <span class="speech-tag">Dernière année</span>
+            <span class="speech-tag">Brest / France</span>
+          </div>
+          <div class="speech-actions">
+            <a
+              id="speechCta"
+              class="btn-primary"
+              href="mailto:yasmine.baganne@isen-ouest.yncrea.fr?subject=Opportunit%C3%A9%20contrat%20professionnel"
+            >
+              <span id="speechCtaText">Me contacter pour un contrat pro</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn-secondary" data-copy-email>Copier l'e-mail</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION 01 — PROJETS SÉLECTIONNÉS (#f2eee9) -->
+    <section id="projets" class="projects-section">
+      <div class="container">
+        <div class="projects-top">
+          <div>
+            <p class="eyebrow">01 / PROJETS SÉLECTIONNÉS</p>
+            <h2 class="section-title">Réalisations ISEN</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrer les projets">
+            <button type="button" class="filter-btn is-active" data-filter="all">Tous</button>
+            <button type="button" class="filter-btn" data-filter="data">Data &amp; IA</button>
+            <button type="button" class="filter-btn" data-filter="embedded">Embarqué</button>
+            <button type="button" class="filter-btn" data-filter="robotics">Robotique &amp; CAO</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Projet 1 : IRVE -->
+          <article class="project-card" data-category="data" data-open-project="irve">
+            <div class="project-visual" style="background: linear-gradient(135deg, #e2eeec 0%, #dae3ee 100%);">
+              <span class="project-year">2026</span>
+              <svg width="260" height="146" viewBox="0 0 260 146" fill="none" aria-label="Étude IRVE">
+                <path d="M88 18 L136 14 L166 42 L174 80 L160 112 L124 134 L84 126 L58 94 L56 56 Z" fill="rgba(44,102,96,0.10)" stroke="#1B3F6B" stroke-width="2" />
+                <path d="M86 52 L120 42 L146 68 L126 104 L88 98 Z" stroke="#2C6660" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="86" cy="52" r="6" fill="#2C6660" />
+                <circle cx="120" cy="42" r="7" fill="#1B3F6B" />
+                <circle cx="146" cy="68" r="5" fill="#2C6660" />
+                <circle cx="126" cy="104" r="6" fill="#1B3F6B" />
+                <rect x="196" y="84" width="12" height="42" rx="3" fill="#2C6660" />
+                <rect x="214" y="62" width="12" height="64" rx="3" fill="#1B3F6B" />
+                <rect x="232" y="44" width="12" height="82" rx="3" fill="#2C6660" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat" style="color: #2C6660;">Data &amp; IA</span>
+              <h3 class="project-title">Étude des stations IRVE en France</h3>
+              <p class="project-desc">Analyse Big Data des bornes de recharge électrique, sélection des données pour l'IA et création d'un site web clair et cohérent.</p>
+              <div class="project-tags">
+                <span class="project-tag">Big Data</span>
+                <span class="project-tag">IA</span>
+                <span class="project-tag">Web</span>
+                <span class="project-tag">Python</span>
+                <span class="project-tag">R</span>
+                <span class="project-tag">SQL</span>
+                <span class="project-tag">PHP</span>
+              </div>
+              <button type="button" class="project-open-link" style="color: #2C6660;">Ouvrir l'étude &amp; démo →</button>
+            </div>
+          </article>
+
+          <!-- Projet 2 : Chauffage STM32 -->
+          <article class="project-card" data-category="embedded" data-open-project="heating">
+            <div class="project-visual" style="background: linear-gradient(135deg, #f6e7e0 0%, #ead8cd 100%);">
+              <span class="project-year">2026</span>
+              <svg width="260" height="146" viewBox="0 0 260 146" fill="none" aria-label="Simulation chauffage STM32">
+                <rect x="20" y="42" width="66" height="64" rx="10" fill="rgba(166,90,62,0.14)" stroke="#A65A3E" stroke-width="2" />
+                <text x="53" y="79" text-anchor="middle" fill="#A65A3E" font-size="11" font-weight="700" font-family="monospace">STM32</text>
+                <line x1="8" y1="58" x2="20" y2="58" stroke="#7A5438" stroke-width="2" />
+                <line x1="8" y1="74" x2="20" y2="74" stroke="#7A5438" stroke-width="2" />
+                <line x1="8" y1="90" x2="20" y2="90" stroke="#7A5438" stroke-width="2" />
+                <line x1="110" y1="116" x2="244" y2="116" stroke="#7A5438" stroke-width="1.5" opacity="0.4" />
+                <line x1="110" y1="66" x2="244" y2="66" stroke="#7A5438" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.6" />
+                <path d="M110 106 C132 98, 144 50, 166 60 C188 70, 200 80, 218 60 C230 48, 238 66, 244 64" stroke="#A65A3E" stroke-width="3" stroke-linecap="round" />
+                <circle cx="244" cy="64" r="5" fill="#A65A3E" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat" style="color: #A65A3E;">Embarqué</span>
+              <h3 class="project-title">Simulation d'un chauffage de maison</h3>
+              <p class="project-desc">Conception de carte électronique des calculs aux soudures, simulation STM32 via VM et programmation en C de la régulation thermique.</p>
+              <div class="project-tags">
+                <span class="project-tag">Électronique</span>
+                <span class="project-tag">C</span>
+                <span class="project-tag">STM32</span>
+                <span class="project-tag">VM</span>
+              </div>
+              <button type="button" class="project-open-link" style="color: #A65A3E;">Ouvrir l'étude &amp; démo →</button>
+            </div>
+          </article>
+
+          <!-- Projet 3 : Bras robot articulé -->
+          <article class="project-card" data-category="robotics" data-open-project="robot">
+            <div class="project-visual" style="background: linear-gradient(135deg, #ece3da 0%, #dfd1c3 100%);">
+              <span class="project-year">2025</span>
+              <svg width="260" height="146" viewBox="0 0 260 146" fill="none" aria-label="Bras robot articulé">
+                <line x1="28" y1="124" x2="232" y2="124" stroke="#7A5438" stroke-opacity="0.3" stroke-width="1.5" />
+                <rect x="64" y="110" width="66" height="14" rx="4" fill="#7A5438" />
+                <line x1="97" y1="110" x2="136" y2="46" stroke="#7A5438" stroke-width="10" stroke-linecap="round" />
+                <line x1="136" y1="46" x2="200" y2="68" stroke="#1B3F6B" stroke-width="8" stroke-linecap="round" />
+                <path d="M204 64 L222 54 M204 72 L222 82" stroke="#A65A3E" stroke-width="3" stroke-linecap="round" />
+                <circle cx="97" cy="110" r="7" fill="#fff" stroke="#7A5438" stroke-width="3" />
+                <circle cx="136" cy="46" r="7" fill="#fff" stroke="#7A5438" stroke-width="3" />
+                <circle cx="200" cy="68" r="6" fill="#fff" stroke="#1B3F6B" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <span class="project-cat" style="color: #7A5438;">Robotique &amp; CAO</span>
+              <h3 class="project-title">Création d'un bras robot articulé</h3>
+              <p class="project-desc">Modélisation 3D SOLIDWORKS, prototypage Arduino Uno, commande de servomoteurs via SCILAB/XCOS &amp; MATLAB et pilotage joystick.</p>
+              <div class="project-tags">
+                <span class="project-tag">SOLIDWORKS</span>
+                <span class="project-tag">Arduino Uno</span>
+                <span class="project-tag">SCILAB/XCOS</span>
+                <span class="project-tag">MATLAB</span>
+              </div>
+              <button type="button" class="project-open-link" style="color: #7A5438;">Ouvrir l'étude &amp; démo →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 02 — COMPÉTENCES (#070707 NOIR PROFOND) -->
+    <section id="competences" class="skills-section">
+      <div class="container">
+        <p class="eyebrow" style="color: #db8c6e;">02 / COMPÉTENCES</p>
+        <h2 class="section-title" style="color: #f5f2ee;">Savoir-faire technique &amp; humain</h2>
+
+        <div class="skills-accordion">
+          <div class="skill-row is-open" style="--row-accent: #72a4df;">
+            <button type="button" class="skill-trigger" aria-expanded="true">
+              <span class="skill-trigger-left">
+                <span class="skill-num">01</span>
+                <span class="skill-title">Langages informatiques</span>
+              </span>
+              <span class="skill-plus">+</span>
+            </button>
+            <div class="skill-panel">
+              <div class="skill-pills">
+                <span class="skill-pill">C</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">R</span>
+                <span class="skill-pill">HTML / CSS</span>
+                <span class="skill-pill">SQL</span>
+                <span class="skill-pill">VBA</span>
+                <span class="skill-pill">PHP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-row" style="--row-accent: #db8c6e;">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-trigger-left">
+                <span class="skill-num">02</span>
+                <span class="skill-title">Logiciels &amp; CAO</span>
+              </span>
+              <span class="skill-plus">+</span>
+            </button>
+            <div class="skill-panel">
+              <div class="skill-pills">
+                <span class="skill-pill">SOLIDWORKS</span>
+                <span class="skill-pill">MATLAB / SIMULINK</span>
+                <span class="skill-pill">SCILAB / XCOS</span>
+                <span class="skill-pill">Eclipse</span>
+                <span class="skill-pill">Jupyter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-row" style="--row-accent: #64b8ad;">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-trigger-left">
+                <span class="skill-num">03</span>
+                <span class="skill-title">Environnements &amp; Systèmes</span>
+              </span>
+              <span class="skill-plus">+</span>
+            </button>
+            <div class="skill-panel">
+              <div class="skill-pills">
+                <span class="skill-pill">Linux</span>
+                <span class="skill-pill">Arduino</span>
+                <span class="skill-pill">Microsoft Office</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-row" style="--row-accent: #cfa885;">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-trigger-left">
+                <span class="skill-num">04</span>
+                <span class="skill-title">Langues</span>
+              </span>
+              <span class="skill-plus">+</span>
+            </button>
+            <div class="skill-panel">
+              <div class="skill-pills">
+                <span class="skill-pill">Français — Langue maternelle</span>
+                <span class="skill-pill">Anglais — C1 (TOEIC 915/990)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skill-row" style="--row-accent: #e5dfd8;">
+            <button type="button" class="skill-trigger" aria-expanded="false">
+              <span class="skill-trigger-left">
+                <span class="skill-num">05</span>
+                <span class="skill-title">Soft skills</span>
+              </span>
+              <span class="skill-plus">+</span>
+            </button>
+            <div class="skill-panel">
+              <div class="skill-pills">
+                <span class="skill-pill">Curieuse</span>
+                <span class="skill-pill">Rigoureuse</span>
+                <span class="skill-pill">Travail d'équipe</span>
+                <span class="skill-pill">Adaptabilité</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 03 — PARCOURS (#eae5df SABLE CHAUD) -->
+    <section id="parcours" class="journey-section">
+      <div class="container">
+        <p class="eyebrow">03 / PARCOURS</p>
+        <h2 class="section-title">Formation, expériences &amp; engagements</h2>
+
+        <div class="journey-grid">
+          <div>
+            <h3 class="group-heading">Formation</h3>
+            <div class="timeline">
+              <article class="timeline-card">
+                <span class="timeline-dot" style="background: #1B3F6B;"></span>
+                <div class="card-top">
+                  <h4 class="card-title">Cycle ingénieur</h4>
+                  <span class="card-date">2026–2027</span>
+                </div>
+                <p class="card-place">ISEN Brest · Brest</p>
+              </article>
+
+              <article class="timeline-card">
+                <span class="timeline-dot" style="background: #2C6660;"></span>
+                <div class="card-top">
+                  <h4 class="card-title">Classes Prépas</h4>
+                  <span class="card-date">2023–2025</span>
+                </div>
+                <p class="card-place">ISEN Brest · Brest</p>
+              </article>
+
+              <article class="timeline-card">
+                <span class="timeline-dot" style="background: #A65A3E;"></span>
+                <div class="card-top">
+                  <h4 class="card-title">PASS</h4>
+                  <span class="card-date">2022–2023</span>
+                </div>
+                <p class="card-place">UBO Brest · Brest</p>
+              </article>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="group-heading">Expériences</h3>
+
+            <article class="exp-card" style="border-top-color: #1B3F6B;">
+              <div class="card-top">
+                <h4 class="card-title">Employée polyvalente — Boulanger</h4>
+                <span class="card-date">07/2026–08/2026</span>
+              </div>
+              <p class="card-place">Guipavas</p>
+              <ul class="exp-list">
+                <li>Accueil et encaissement des clients</li>
+                <li>Réception des commandes click &amp; collect</li>
+                <li>Réception et rangement des livraisons en réserve</li>
+                <li>Préparation des commandes en ligne à récupérer</li>
+                <li>Emballage des produits défectueux SAV à envoyer en réparation</li>
+                <li>Prise en charge des financements lors d'achats en plusieurs fois de certains clients</li>
+              </ul>
+            </article>
+
+            <article class="exp-card" style="border-top-color: #A65A3E;">
+              <div class="card-top">
+                <h4 class="card-title">Employée polyvalente de caisse — Carrefour</h4>
+                <span class="card-date">07/2025–08/2025</span>
+              </div>
+              <p class="card-place">Brest</p>
+              <ul class="exp-list">
+                <li>Accueil et encaissement des clients</li>
+                <li>Réception de livraison / Rangement et gestion de stocks</li>
+                <li>Garantir une expérience client fluide et agréable dans le magasin</li>
+                <li>Travail en équipe et répartitions des tâches lors des périodes de fortes affluences</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.75rem;">
+          <h3 class="group-heading">Engagement</h3>
+          <div class="engage-grid">
+            <article class="engage-card">
+              <h4>Présidente du club Évasion de l'ISEN</h4>
+              <span class="card-date">09/2025–08/2026</span>
+            </article>
+            <article class="engage-card">
+              <h4>Ambassadrice ISEN</h4>
+              <span class="card-date">09/2024–08/2026</span>
+            </article>
+            <article class="engage-card">
+              <h4>Bénévole au Resto du Cœur</h4>
+              <span class="card-date">07/2024</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="marquee-wrap" aria-label="Loisirs">
+          <p class="eyebrow" style="margin-bottom: 0.7rem;">Loisirs</p>
+          <div class="marquee-viewport">
+            <div class="marquee-track">
+              <div class="marquee-group">
+                <span>Échecs</span><span>·</span><span>Piano</span><span>·</span><span>Peinture</span><span>·</span><span>Arts créatifs</span><span>·</span><span>Sports</span><span>·</span><span>Voyages</span><span>·</span><span>Jeux vidéo</span><span>·</span><span>Musique</span><span>·</span><span>Marche</span><span>·</span>
+              </div>
+              <div class="marquee-group" aria-hidden="true">
+                <span>Échecs</span><span>·</span><span>Piano</span><span>·</span><span>Peinture</span><span>·</span><span>Arts créatifs</span><span>·</span><span>Sports</span><span>·</span><span>Voyages</span><span>·</span><span>Jeux vidéo</span><span>·</span><span>Musique</span><span>·</span><span>Marche</span><span>·</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 04 — FOOTER CONTACT (#ffffff + AQUARELLE) -->
+    <footer id="contact" class="band footer-section">
+      <canvas id="watercolorCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+      <div class="container band-content">
+        <p class="eyebrow">04 / CONTACT</p>
+        <h2 class="footer-title">Construisons la suite ensemble.</h2>
+        <p class="footer-reminder">Contrat professionnel (dernière année) · Stage à l'étranger (3 à 4 mois)</p>
+
+        <div class="footer-actions">
+          <a href="mailto:yasmine.baganne@isen-ouest.yncrea.fr" class="footer-email">yasmine.baganne@isen-ouest.yncrea.fr</a>
+          <button type="button" class="btn-secondary" data-copy-email>Copier</button>
+        </div>
+
+        <div class="footer-meta">
+          <a href="tel:0783650696">07 83 65 06 96</a>
+          <span>·</span>
+          <span>Permis B</span>
+          <span>·</span>
+          <a href="https://www.linkedin.com/in/yasmine-baganne" target="_blank" rel="noopener noreferrer">linkedin.com/in/yasmine-baganne</a>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Yasmine Baganne · Brest, France</span>
+          <a href="#accueil" style="color: var(--bronze); font-weight: 700;">Haut de page ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================
+       VUE 2 : MON CV — FEUILLE A4 + TOGGLE FR / EN
+       =================================================================== -->
+  <section id="cv-view" class="cv-view" aria-label="Mon CV">
+    <div class="container">
+      <div class="cv-toolbar">
+        <a href="#accueil" id="cvBackBtn" class="btn-secondary" data-view="portfolio">← Retour au portfolio</a>
+
+        <div class="lang-toggle" role="group" aria-label="Langue du CV">
+          <button type="button" id="langFrBtn" class="lang-btn is-active" data-lang="fr">FR | Français</button>
+          <button type="button" id="langEnBtn" class="lang-btn" data-lang="en">EN | English</button>
+        </div>
+
+        <button type="button" id="printCvBtn" class="btn-primary">Imprimer / PDF</button>
+      </div>
+
+      <!-- Feuille A4 injectée dynamiquement en FR ou EN -->
+      <article id="cvSheet" class="cv-sheet"></article>
+    </div>
+  </section>
+
+  <!-- Tiroir d'étude de cas -->
+  <div id="projectDrawer" class="drawer-backdrop" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-top">
+        <div>
+          <span id="drawerCat" class="eyebrow" style="margin-bottom: 0.25rem; display: block;"></span>
+          <h2 id="drawerTitle" style="margin: 0; font-size: 1.45rem; font-weight: 800;"></h2>
+        </div>
+        <button id="drawerClose" type="button" class="drawer-close" aria-label="Fermer">×</button>
+      </div>
+      <div id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmation -->
+  <div id="toast" class="toast" role="status" aria-live="polite">E-mail copié !</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var EMAIL = 'yasmine.baganne@isen-ouest.yncrea.fr';
+      var currentCvLang = 'fr';
+
+      /* Données complètes du CV (FR fidèle à Nouveau CV.pdf & EN pour recruteurs UK/internationaux) */
+      var CV_DATA = {
+        fr: {
+          docTitle: 'CV_Yasmine_Baganne_FR',
+          backLabel: '← Retour au portfolio',
+          printLabel: 'Imprimer / PDF',
+          name: 'YASMINE BAGANNE',
+          role: 'Élève ingénieure',
+          contacts: [
+            EMAIL,
+            '07 83 65 06 96',
+            'Permis B',
+            'linkedin.com/in/yasmine-baganne'
+          ],
+          profile: "Je suis élève de deuxième année du cycle ingénieur à l'ISEN de Brest et je recherche un contrat professionnel pour ma dernière année. Curieuse, impliquée et orientée solutions, je souhaite intégrer une équipe dynamique afin de développer mes compétences techniques et humaines.",
+          headings: {
+            edu: 'Formation',
+            skills: 'Compétences',
+            lang: 'Langues',
+            engage: 'Engagement',
+            interests: 'Loisirs',
+            projects: 'Projets',
+            exp: 'Expérience'
+          },
+          edu: [
+            { title: 'Cycle ingénieur', date: '2026–2027', sub: 'ISEN Brest — Brest' },
+            { title: 'Classes Prépas', date: '2023–2025', sub: 'ISEN Brest — Brest' },
+            { title: 'PASS', date: '2022–2023', sub: 'UBO Brest — Brest' }
+          ],
+          skills: [
+            { label: 'Langages informatiques', val: 'C, Python, R, HTML/CSS, SQL, VBA, PHP' },
+            { label: 'Logiciels & CAO', val: 'SOLIDWORKS, MATLAB/SIMULINK, SCILAB/XCOS, Eclipse, Jupyter' },
+            { label: 'Environnements & Systèmes', val: 'Linux, Arduino, Microsoft Office' },
+            { label: 'Soft skills', val: "Curieuse, rigoureuse, travail d'équipe, adaptabilité" }
+          ],
+          languages: 'Français (Langue maternelle), Anglais (C1 – 915/990)',
+          engage: [
+            { title: "Présidente du club Évasion de l'ISEN", date: '09/2025–08/2026' },
+            { title: 'Ambassadrice ISEN', date: '09/2024–08/2026' },
+            { title: 'Bénévole au Resto du Cœur', date: '07/2024' }
+          ],
+          interests: 'Échecs, piano, peinture, arts créatifs, sports, voyages, jeux vidéo, musique, marche',
+          projects: [
+            {
+              title: 'Projet ISEN : Étude des stations IRVE en France',
+              date: '2026',
+              bullets: [
+                'Études des données et analyses des caractéristiques des stations en Big Data',
+                'Sélection des données nécessaires et les rendre exploitables pour notre site web en intelligence artificielle',
+                "Création d'un site web simple, cohérent avec les données utilisées et agréable visuellement pour l'utilisateur en développement web"
+              ]
+            },
+            {
+              title: "Projet ISEN : Simulation d'un chauffage de maison",
+              date: '2026',
+              bullets: [
+                "Conception d'une carte électronique des calculs aux soudures finales",
+                'Gestion de la simulation sur une carte STM32 via machine virtuelle (affichage de la température)',
+                "Programmation en C du comportement du chauffage interne et affichage d'une courbe de température"
+              ]
+            },
+            {
+              title: "Projet ISEN : Création d'un bras robot articulé",
+              date: '2025',
+              bullets: [
+                'Modélisation et conception 3D du bras robot avec SOLIDWORKS',
+                'Prototypage avec une carte Arduino Uno',
+                'Commande de servomoteurs via SCILAB/XCOS et MATLAB/Simulink',
+                "Pilotage par utilisation de joystick et d'un bouton poussoir"
+              ]
+            }
+          ],
+          exp: [
+            {
+              title: 'Employée polyvalente — Boulanger',
+              date: '07/2026–08/2026',
+              sub: 'Guipavas',
+              bullets: [
+                'Accueil et encaissement des clients',
+                'Réception des commandes click & collect',
+                'Réception et rangement des livraisons en réserve',
+                'Préparation des commandes en ligne à récupérer',
+                'Emballage des produits défectueux SAV à envoyer en réparation',
+                "Prise en charge des financements lors d'achats en plusieurs fois de certains clients"
+              ]
+            },
+            {
+              title: 'Employée polyvalente de caisse — Carrefour',
+              date: '07/2025–08/2025',
+              sub: 'Brest',
+              bullets: [
+                'Accueil et encaissement des clients',
+                'Réception de livraison / Rangement et gestion de stocks',
+                'Garantir une expérience client fluide et agréable dans le magasin',
+                'Travail en équipe et répartitions des tâches lors des périodes de fortes affluences'
+              ]
+            }
+          ]
+        },
+        en: {
+          docTitle: 'CV_Yasmine_Baganne_EN',
+          backLabel: '← Back to portfolio',
+          printLabel: 'Print / PDF',
+          name: 'YASMINE BAGANNE',
+          role: 'Engineering Student',
+          contacts: [
+            EMAIL,
+            '+33 7 83 65 06 96',
+            'Driving Licence (Category B)',
+            'linkedin.com/in/yasmine-baganne',
+            'Brest, France'
+          ],
+          profile: "Second-year Engineering student at ISEN Brest seeking a 3–4 month internship abroad or a final-year work-study contract (apprenticeship). Curious, proactive, and solution-oriented, I am eager to join a dynamic team to further develop both my technical and interpersonal skills.",
+          headings: {
+            edu: 'Education',
+            skills: 'Skills',
+            lang: 'Languages',
+            engage: 'Leadership & Volunteering',
+            interests: 'Interests',
+            projects: 'Projects',
+            exp: 'Work Experience'
+          },
+          edu: [
+            { title: "Engineering Degree (Master's Level)", date: '2026–2027', sub: 'ISEN Brest — Brest, France' },
+            { title: 'Integrated Preparatory Classes (Engineering)', date: '2023–2025', sub: 'ISEN Brest — Brest, France' },
+            { title: 'PASS (First-Year Health & Medical Studies)', date: '2022–2023', sub: 'UBO Brest — Brest, France' }
+          ],
+          skills: [
+            { label: 'Programming Languages', val: 'C, Python, R, HTML/CSS, SQL, VBA, PHP' },
+            { label: 'Software & CAD', val: 'SOLIDWORKS, MATLAB/SIMULINK, SCILAB/XCOS, Eclipse, Jupyter' },
+            { label: 'Environments & Systems', val: 'Linux, Arduino, Microsoft Office' },
+            { label: 'Soft Skills', val: 'Curious, thorough, teamwork, adaptability' }
+          ],
+          languages: 'French (Native speaker), English (C1 – TOEIC 915/990)',
+          engage: [
+            { title: 'President, Évasion Student Club (ISEN)', date: '09/2025–08/2026' },
+            { title: 'Student Ambassador, ISEN Brest', date: '09/2024–08/2026' },
+            { title: 'Volunteer, Les Restos du Cœur (Food Bank Charity)', date: '07/2024' }
+          ],
+          interests: 'Chess, piano, painting, creative arts, sports, travelling, video games, music, walking',
+          projects: [
+            {
+              title: 'ISEN Project: Analysis of EV Charging Stations (IRVE) in France',
+              date: '2026',
+              bullets: [
+                'Conducted Big Data analysis and profiling of public EV charging station characteristics across France',
+                'Selected and prepared key datasets for AI integration powering the web platform',
+                'Built a clear, data-consistent, visually engaging web interface'
+              ]
+            },
+            {
+              title: 'ISEN Project: Domestic Heating System Simulation',
+              date: '2026',
+              bullets: [
+                'Designed an electronic circuit board from theoretical calculations through to final soldering',
+                'Managed simulation on an STM32 board via a virtual machine (live temperature display)',
+                'Programmed internal heating control logic in C and plotted real-time temperature curves'
+              ]
+            },
+            {
+              title: 'ISEN Project: Articulated Robotic Arm',
+              date: '2025',
+              bullets: [
+                '3D modelling and mechanical design of the robotic arm in SOLIDWORKS',
+                'Hardware prototyping with an Arduino Uno microcontroller',
+                'Servo motor control via SCILAB/XCOS and MATLAB/Simulink',
+                'Manual piloting using a joystick and push-button'
+              ]
+            }
+          ],
+          exp: [
+            {
+              title: 'Multi-Skilled Retail Assistant — Boulanger',
+              date: '07/2026–08/2026',
+              sub: 'Guipavas, France',
+              bullets: [
+                'Welcomed customers and processed checkout transactions',
+                'Handled incoming Click & Collect orders and prepared online orders for collection',
+                'Received, checked, and organised stock deliveries in the storeroom',
+                'Packaged faulty after-sales items for warranty dispatch and repair',
+                'Assisted customers with instalment financing plans on eligible purchases'
+              ]
+            },
+            {
+              title: 'Checkout & Multi-Skilled Store Assistant — Carrefour',
+              date: '07/2025–08/2025',
+              sub: 'Brest, France',
+              bullets: [
+                'Welcomed customers and managed point-of-sale checkout operations',
+                'Received deliveries and handled shelving and stock management',
+                'Ensured a smooth and pleasant in-store customer experience',
+                'Worked effectively in a team and delegated tasks during peak trading hours'
+              ]
+            }
+          ]
+        }
+      };
+
+      function renderCv(lang) {
+        var d = CV_DATA[lang] || CV_DATA.fr;
+        currentCvLang = lang;
+        var sheet = document.getElementById('cvSheet');
+        var backBtn = document.getElementById('cvBackBtn');
+        var printBtn = document.getElementById('printCvBtn');
+        var frBtn = document.getElementById('langFrBtn');
+        var enBtn = document.getElementById('langEnBtn');
+
+        if (backBtn) backBtn.textContent = d.backLabel;
+        if (printBtn) printBtn.textContent = d.printLabel;
+        if (frBtn) frBtn.classList.toggle('is-active', lang === 'fr');
+        if (enBtn) enBtn.classList.toggle('is-active', lang === 'en');
+
+        if (!sheet) return;
+
+        var eduHtml = d.edu.map(function (e) {
+          return '<div class="cv-item">' +
+            '<div class="cv-item-head"><h3 class="cv-item-title">' + e.title + '</h3><span class="cv-item-date">' + e.date + '</span></div>' +
+            '<p class="cv-item-sub">' + e.sub + '</p></div>';
+        }).join('');
+
+        var skillsHtml = d.skills.map(function (s) {
+          return '<p class="cv-skill-label">' + s.label + '</p><p class="cv-skill-val">' + s.val + '</p>';
+        }).join('');
+
+        var engageHtml = d.engage.map(function (g) {
+          return '<div class="cv-item"><div class="cv-item-head"><h3 class="cv-item-title">' + g.title + '</h3></div>' +
+            '<span class="cv-item-date">' + g.date + '</span></div>';
+        }).join('');
+
+        var projHtml = d.projects.map(function (p) {
+          return '<div class="cv-item">' +
+            '<div class="cv-item-head"><h3 class="cv-item-title">' + p.title + '</h3><span class="cv-item-date">' + p.date + '</span></div>' +
+            '<ul class="cv-bullets">' + p.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
+        }).join('');
+
+        var expHtml = d.exp.map(function (x) {
+          return '<div class="cv-item">' +
+            '<div class="cv-item-head"><h3 class="cv-item-title">' + x.title + '</h3><span class="cv-item-date">' + x.date + '</span></div>' +
+            '<p class="cv-item-sub">' + x.sub + '</p>' +
+            '<ul class="cv-bullets">' + x.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
+        }).join('');
+
+        sheet.innerHTML =
+          '<div class="cv-layout">' +
+            '<aside class="cv-sidebar">' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.edu + '</h2>' + eduHtml + '</div>' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.skills + '</h2>' + skillsHtml + '</div>' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.lang + '</h2><p class="cv-skill-val">' + d.languages + '</p></div>' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.engage + '</h2>' + engageHtml + '</div>' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.interests + '</h2><p class="cv-skill-val" style="margin-bottom:0;">' + d.interests + '</p></div>' +
+            '</aside>' +
+            '<div class="cv-main">' +
+              '<header>' +
+                '<h1 class="cv-name">' + d.name + '</h1>' +
+                '<p class="cv-role">' + d.role + '</p>' +
+                '<div class="cv-contact-line">' + d.contacts.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>' +
+              '</header>' +
+              '<p class="cv-profile">' + d.profile + '</p>' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.projects + '</h2>' + projHtml + '</div>' +
+              '<div class="cv-sec"><h2 class="cv-sec-title">' + d.headings.exp + '</h2>' + expHtml + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function init() {
+        /* Rendu initial du CV en français */
+        try { renderCv('fr'); } catch (e) { console.warn(e); }
+
+        /* Barre de progression */
+        try {
+          var progressBar = document.getElementById('progressBar');
+          if (progressBar) {
+            var updateProgress = function () {
+              var y = window.scrollY || document.documentElement.scrollTop || 0;
+              var max = document.documentElement.scrollHeight - window.innerHeight;
+              progressBar.style.width = (max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0) + '%';
+            };
+            window.addEventListener('scroll', updateProgress, { passive: true });
+            updateProgress();
+          }
+        } catch (e) { console.warn(e); }
+
+        /* Menu mobile */
+        try {
+          var menuToggle = document.getElementById('menuToggle');
+          var mobileMenu = document.getElementById('mobileMenu');
+          if (menuToggle && mobileMenu) {
+            menuToggle.addEventListener('click', function () {
+              var open = mobileMenu.classList.toggle('is-open');
+              menuToggle.setAttribute('aria-expanded', String(open));
+            });
+          }
+        } catch (e) { console.warn(e); }
+
+        /* Bascule Portfolio <-> Mon CV */
+        try {
+          var portfolioView = document.getElementById('portfolio-view');
+          var cvView = document.getElementById('cv-view');
+          var navCvDesktop = document.getElementById('navCvDesktop');
+          var navCvMobile = document.getElementById('navCvMobile');
+          var mMenu = document.getElementById('mobileMenu');
+          var mToggle = document.getElementById('menuToggle');
+
+          var switchView = function (view, hash) {
+            var isCv = (view === 'cv');
+            if (portfolioView) portfolioView.style.display = isCv ? 'none' : 'block';
+            if (cvView) cvView.classList.toggle('is-active', isCv);
+            if (navCvDesktop) navCvDesktop.classList.toggle('is-active', isCv);
+            if (navCvMobile) navCvMobile.classList.toggle('is-active', isCv);
+            if (mMenu) mMenu.classList.remove('is-open');
+            if (mToggle) mToggle.setAttribute('aria-expanded', 'false');
+
+            if (isCv) {
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            } else if (hash && hash !== '#cv') {
+              var target = document.querySelector(hash);
+              if (target) {
+                setTimeout(function () { target.scrollIntoView({ behavior: 'smooth' }); }, 15);
+              }
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          };
+
+          document.querySelectorAll('[data-view]').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+              var v = link.getAttribute('data-view');
+              var h = link.getAttribute('href') || '#accueil';
+              if (v === 'cv') {
+                e.preventDefault();
+                switchView('cv', '#cv');
+              } else if (cvView && cvView.classList.contains('is-active')) {
+                e.preventDefault();
+                switchView('portfolio', h);
+              } else if (mMenu) {
+                mMenu.classList.remove('is-open');
+              }
+            });
+          });
+        } catch (e) { console.warn(e); }
+
+        /* Toggle FR / EN dans Mon CV + Impression propre */
+        try {
+          var langFrBtn = document.getElementById('langFrBtn');
+          var langEnBtn = document.getElementById('langEnBtn');
+          var printCvBtn = document.getElementById('printCvBtn');
+
+          if (langFrBtn) langFrBtn.addEventListener('click', function () { renderCv('fr'); });
+          if (langEnBtn) langEnBtn.addEventListener('click', function () { renderCv('en'); });
+
+          if (printCvBtn) {
+            printCvBtn.addEventListener('click', function () {
+              var origTitle = document.title;
+              document.title = CV_DATA[currentCvLang].docTitle;
+              document.body.classList.add('printing-cv');
+              window.print();
+              setTimeout(function () {
+                document.body.classList.remove('printing-cv');
+                document.title = origTitle;
+              }, 300);
+            });
+          }
+        } catch (e) { console.warn(e); }
+
+        /* Deux boutons de disponibilité interactifs */
+        try {
+          var availData = {
+            contrat: {
+              color: '#1B3F6B',
+              soft: 'rgba(27, 63, 107, 0.10)',
+              text: "Je suis élève de deuxième année du cycle ingénieur à l'ISEN de Brest et je recherche un contrat professionnel pour ma dernière année. Curieuse, impliquée et orientée solutions, je souhaite intégrer une équipe dynamique afin de développer mes compétences techniques et humaines.",
+              tags: ['Cycle ingénieur 2026–2027', 'Dernière année', 'Brest / France'],
+              cta: 'Me contacter pour un contrat pro',
+              href: 'mailto:yasmine.baganne@isen-ouest.yncrea.fr?subject=Opportunit%C3%A9%20contrat%20professionnel'
+            },
+            stage: {
+              color: '#2C6660',
+              soft: 'rgba(44, 102, 96, 0.11)',
+              text: "Disponible pour un stage technique à l'étranger d'une durée de 3 à 4 mois. Anglais C1 (TOEIC 915/990), autonome et adaptable, je suis motivée à rejoindre une équipe internationale pour mettre en pratique mes compétences en data, systèmes embarqués et développement.",
+              tags: ['3 à 4 mois', 'Anglais C1 · 915/990', 'Mobilité internationale'],
+              cta: "Discuter d'un stage à l'étranger",
+              href: 'mailto:yasmine.baganne@isen-ouest.yncrea.fr?subject=Opportunit%C3%A9%20stage%20%C3%A0%20l%27%C3%A9tranger'
+            }
+          };
+
+          var availBtns = document.querySelectorAll('.avail-btn');
+          var speechCard = document.getElementById('speechCard');
+          var speechText = document.getElementById('speechText');
+          var speechTags = document.getElementById('speechTags');
+          var speechCta = document.getElementById('speechCta');
+          var speechCtaText = document.getElementById('speechCtaText');
+
+          availBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var mode = btn.getAttribute('data-mode');
+              var d = availData[mode];
+              if (!d || !speechCard || !speechText || !speechTags || !speechCta || !speechCtaText) return;
+
+              availBtns.forEach(function (b) {
+                var active = (b === btn);
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', String(active));
+              });
+
+              speechCard.style.borderLeftColor = d.color;
+              speechText.textContent = d.text;
+              speechCta.style.backgroundColor = d.color;
+              speechCta.setAttribute('href', d.href);
+              speechCtaText.textContent = d.cta;
+              speechTags.innerHTML = d.tags.map(function (t) {
+                return '<span class="speech-tag" style="background:' + d.soft + ';color:' + d.color + ';">' + t + '</span>';
+              }).join('');
+            });
+          });
+        } catch (e) { console.warn(e); }
+
+        /* Copie e-mail + toast */
+        try {
+          var toast = document.getElementById('toast');
+          var toastTimer = null;
+          var showToast = function (msg) {
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('is-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2400);
+          };
+
+          var copyText = function (txt) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(txt).then(function () { showToast('E-mail copié !'); }).catch(function () {
+                showToast(EMAIL);
+              });
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = txt;
+              ta.style.position = 'fixed';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); showToast('E-mail copié !'); } catch (err) { showToast(EMAIL); }
+              document.body.removeChild(ta);
+            }
+          };
+
+          document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+            btn.addEventListener('click', function () { copyText(EMAIL); });
+          });
+        } catch (e) { console.warn(e); }
+
+        /* Filtres projets */
+        try {
+          var filterBtns = document.querySelectorAll('.filter-btn');
+          var cards = document.querySelectorAll('.project-card');
+          filterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var f = btn.getAttribute('data-filter');
+              filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+              cards.forEach(function (c) {
+                c.classList.toggle('is-hidden', !(f === 'all' || c.getAttribute('data-category') === f));
+              });
+            });
+          });
+        } catch (e) { console.warn(e); }
+
+        /* Accordéons compétences */
+        try {
+          document.querySelectorAll('.skill-row').forEach(function (row) {
+            var trigger = row.querySelector('.skill-trigger');
+            if (!trigger) return;
+            trigger.addEventListener('click', function () {
+              var open = !row.classList.contains('is-open');
+              row.classList.toggle('is-open', open);
+              trigger.setAttribute('aria-expanded', String(open));
+            });
+          });
+        } catch (e) { console.warn(e); }
+
+        /* Tiroir d'étude de cas + mini-démos interactives Canvas */
+        try {
+          var drawer = document.getElementById('projectDrawer');
+          var drawerClose = document.getElementById('drawerClose');
+          var drawerCat = document.getElementById('drawerCat');
+          var drawerTitle = document.getElementById('drawerTitle');
+          var drawerBody = document.getElementById('drawerBody');
+          var demoRaf = null;
+
+          var PROJECTS = {
+            irve: {
+              cat: 'Data & IA · 2026',
+              title: 'Étude des stations IRVE en France',
+              color: '#2C6660',
+              points: [
+                'Études des données et analyses des caractéristiques des stations en Big Data.',
+                'Sélection des données nécessaires et les rendre exploitables pour notre site web en intelligence artificielle.',
+                "Création d'un site web simple, cohérent avec les données utilisées et agréable visuellement pour l'utilisateur en développement web."
+              ]
+            },
+            heating: {
+              cat: 'Embarqué · 2026',
+              title: "Simulation d'un chauffage de maison",
+              color: '#A65A3E',
+              points: [
+                "Conception d'une carte électronique des calculs aux soudures finales.",
+                'Gestion de la simulation sur une carte STM32 via machine virtuelle (affichage de la température).',
+                "Programmation en C du comportement du chauffage interne et affichage d'une courbe de température."
+              ]
+            },
+            robot: {
+              cat: 'Robotique & CAO · 2025',
+              title: "Création d'un bras robot articulé",
+              color: '#7A5438',
+              points: [
+                'Modélisation et conception 3D du bras robot avec SOLIDWORKS.',
+                'Prototypage avec une carte Arduino Uno.',
+                'Commande de servomoteurs via SCILAB/XCOS et MATLAB/Simulink.',
+                "Pilotage par utilisation de joystick et d'un bouton poussoir."
+              ]
+            }
+          };
+
+          var stopDemo = function () {
+            if (demoRaf) { cancelAnimationFrame(demoRaf); demoRaf = null; }
+          };
+
+          var closeDrawer = function () {
+            stopDemo();
+            if (drawer) {
+              drawer.classList.remove('is-open');
+              drawer.setAttribute('aria-hidden', 'true');
+              document.body.style.overflow = '';
+            }
+          };
+
+          var openProject = function (key) {
+            var p = PROJECTS[key];
+            if (!p || !drawer || !drawerBody || !drawerCat || !drawerTitle) return;
+            stopDemo();
+
+            drawerCat.textContent = p.cat;
+            drawerCat.style.color = p.color;
+            drawerTitle.textContent = p.title;
+
+            var html = '<ul style="padding-left:1.2rem;margin:0 0 1.25rem;color:#29231f;">' +
+              p.points.map(function (pt) { return '<li style="margin-bottom:0.45rem;">' + pt + '</li>'; }).join('') +
+              '</ul>';
+
+            if (key === 'irve') {
+              html += '<div class="demo-box"><p class="demo-kicker">Mini-démo — Pipeline Big Data → IA → Web</p>' +
+                '<canvas id="demoCanvas" class="demo-canvas" width="560" height="220"></canvas>' +
+                '<div class="demo-controls">' +
+                '<button type="button" class="demo-btn is-active" data-irve="0">1. Big Data</button>' +
+                '<button type="button" class="demo-btn" data-irve="1">2. Filtrage IA</button>' +
+                '<button type="button" class="demo-btn" data-irve="2">3. Site Web</button>' +
+                '</div></div>';
+            } else if (key === 'heating') {
+              html += '<div class="demo-box"><p class="demo-kicker">Mini-démo — Courbe thermique STM32</p>' +
+                '<canvas id="demoCanvas" class="demo-canvas" width="560" height="220"></canvas>' +
+                '<div class="demo-controls">' +
+                '<label>Consigne : <span id="hConsVal">20</span>°C <input id="hCons" type="range" min="16" max="24" value="20" /></label>' +
+                '<button type="button" id="hHyst" class="demo-btn is-active">Hystérésis : ON</button>' +
+                '</div></div>';
+            } else if (key === 'robot') {
+              html += '<div class="demo-box"><p class="demo-kicker">Mini-démo — Bras robot 2D articulé (glisser ou curseurs)</p>' +
+                '<canvas id="demoCanvas" class="demo-canvas" width="560" height="220"></canvas>' +
+                '<div class="demo-controls">' +
+                '<label>Épaule : <span id="rA1Val">-55</span>° <input id="rA1" type="range" min="-135" max="-15" value="-55" /></label>' +
+                '<label>Coude : <span id="rA2Val">45</span>° <input id="rA2" type="range" min="-90" max="110" value="45" /></label>' +
+                '<button type="button" id="rGrip" class="demo-btn is-active">Pince : Ouverte</button>' +
+                '</div></div>';
+            }
+
+            drawerBody.innerHTML = html;
+            drawer.classList.add('is-open');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            var c = document.getElementById('demoCanvas');
+            if (!c || !c.getContext) return;
+            var ctx = c.getContext('2d');
+
+            if (key === 'irve') {
+              var stage = 0;
+              drawerBody.querySelectorAll('[data-irve]').forEach(function (b) {
+                b.addEventListener('click', function () {
+                  stage = Number(b.getAttribute('data-irve')) || 0;
+                  drawerBody.querySelectorAll('[data-irve]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+                });
+              });
+              var drawIrve = function () {
+                if (!document.getElementById('demoCanvas')) return;
+                ctx.clearRect(0, 0, c.width, c.height);
+                if (stage < 2) {
+                  for (var i = 0; i < 24; i++) {
+                    var x = stage === 0 ? 50 + (i * 21) % 460 : 120 + (i % 3) * 160;
+                    var y = stage === 0 ? 40 + (i * 37) % 140 : 60 + Math.floor(i / 3) * 14;
+                    ctx.fillStyle = ['#1B3F6B', '#2C6660', '#A65A3E'][i % 3];
+                    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+                  }
+                } else {
+                  var vals = [['Bornes rapides', 135, '#2C6660'], ['Normales', 100, '#1B3F6B'], ['Zones rurales', 70, '#7A5438']];
+                  vals.forEach(function (v, idx) {
+                    var bx = 100 + idx * 145;
+                    ctx.fillStyle = v[2];
+                    ctx.fillRect(bx, 180 - v[1], 68, v[1]);
+                    ctx.fillStyle = '#171412';
+                    ctx.font = 'bold 11px monospace';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(v[0], bx + 34, 198);
+                  });
+                }
+                demoRaf = requestAnimationFrame(drawIrve);
+              };
+              drawIrve();
+            } else if (key === 'heating') {
+              var hCons = document.getElementById('hCons');
+              var hConsVal = document.getElementById('hConsVal');
+              var hHyst = document.getElementById('hHyst');
+              var hystOn = true, temp = 18, heatingOn = true, hist = [];
+              for (var hi = 0; hi < 70; hi++) hist.push(18);
+              var fc = 0;
+              if (hHyst) {
+                hHyst.addEventListener('click', function () {
+                  hystOn = !hystOn;
+                  hHyst.classList.toggle('is-active', hystOn);
+                  hHyst.textContent = hystOn ? 'Hystérésis : ON' : 'Hystérésis : OFF';
+                });
+              }
+              var drawHeat = function () {
+                if (!document.getElementById('demoCanvas')) return;
+                var cons = hCons ? parseFloat(hCons.value) : 20;
+                if (hConsVal) hConsVal.textContent = String(cons);
+                if (fc % 5 === 0) {
+                  var band = hystOn ? 0.5 : 0.05;
+                  if (temp < cons - band) heatingOn = true;
+                  else if (temp > cons + band) heatingOn = false;
+                  var loss = (temp - 8) * 0.008;
+                  temp = Math.max(8, Math.min(28, temp + (heatingOn ? 0.28 : 0) - loss));
+                  hist.push(temp);
+                  if (hist.length > 70) hist.shift();
+                }
+                ctx.clearRect(0, 0, c.width, c.height);
+                var my = function (v) { return 195 - ((v - 8) / 20) * 165; };
+                ctx.strokeStyle = 'rgba(122,84,56,0.55)';
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath(); ctx.moveTo(16, my(cons)); ctx.lineTo(544, my(cons)); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.strokeStyle = heatingOn ? '#A65A3E' : '#2C6660';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                hist.forEach(function (v, idx) {
+                  var px = 16 + (idx / 69) * 528;
+                  if (idx === 0) ctx.moveTo(px, my(v)); else ctx.lineTo(px, my(v));
+                });
+                ctx.stroke();
+                ctx.fillStyle = '#070707';
+                ctx.fillRect(418, 14, 128, 30);
+                ctx.fillStyle = heatingOn ? '#db8c6e' : '#64b8ad';
+                ctx.font = 'bold 12px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(temp.toFixed(1) + '°C ' + (heatingOn ? 'ON' : 'OFF'), 482, 33);
+                fc++;
+                demoRaf = requestAnimationFrame(drawHeat);
+              };
+              drawHeat();
+            } else if (key === 'robot') {
+              var rA1 = document.getElementById('rA1');
+              var rA2 = document.getElementById('rA2');
+              var rA1Val = document.getElementById('rA1Val');
+              var rA2Val = document.getElementById('rA2Val');
+              var rGrip = document.getElementById('rGrip');
+              var gripOpen = true, dragging = false;
+              var drawRobot = function () {
+                if (!document.getElementById('demoCanvas')) return;
+                var a1 = (rA1 ? parseFloat(rA1.value) : -55);
+                var a2 = (rA2 ? parseFloat(rA2.value) : 45);
+                if (rA1Val) rA1Val.textContent = String(Math.round(a1));
+                if (rA2Val) rA2Val.textContent = String(Math.round(a2));
+                var rad1 = a1 * Math.PI / 180;
+                var rad2 = (a1 + a2) * Math.PI / 180;
+                var bx = 220, by = 188, l1 = 80, l2 = 70;
+                var jx = bx + Math.cos(rad1) * l1;
+                var jy = by + Math.sin(rad1) * l1;
+                var ex = jx + Math.cos(rad2) * l2;
+                var ey = jy + Math.sin(rad2) * l2;
+                ctx.clearRect(0, 0, c.width, c.height);
+                ctx.fillStyle = '#7A5438'; ctx.fillRect(bx - 36, by - 4, 72, 16);
+                ctx.strokeStyle = '#7A5438'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(jx, jy); ctx.stroke();
+                ctx.strokeStyle = '#1B3F6B'; ctx.lineWidth = 8;
+                ctx.beginPath(); ctx.moveTo(jx, jy); ctx.lineTo(ex, ey); ctx.stroke();
+                var sp = gripOpen ? 0.5 : 0.14;
+                ctx.strokeStyle = '#A65A3E'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(ex, ey); ctx.lineTo(ex + Math.cos(rad2 - sp) * 20, ey + Math.sin(rad2 - sp) * 20);
+                ctx.moveTo(ex, ey); ctx.lineTo(ex + Math.cos(rad2 + sp) * 20, ey + Math.sin(rad2 + sp) * 20);
+                ctx.stroke();
+                ctx.fillStyle = '#fff'; ctx.strokeStyle = '#7A5438'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.beginPath(); ctx.arc(jx, jy, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = '#1B3F6B';
+                ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              };
+              if (rA1) rA1.addEventListener('input', drawRobot);
+              if (rA2) rA2.addEventListener('input', drawRobot);
+              if (rGrip) rGrip.addEventListener('click', function () {
+                gripOpen = !gripOpen;
+                rGrip.classList.toggle('is-active', gripOpen);
+                rGrip.textContent = gripOpen ? 'Pince : Ouverte' : 'Pince : Fermée';
+                drawRobot();
+              });
+              c.addEventListener('pointerdown', function () { dragging = true; });
+              window.addEventListener('pointerup', function () { dragging = false; });
+              c.addEventListener('pointermove', function (e) {
+                if (!dragging || !rA1 || !rA2) return;
+                var rect = c.getBoundingClientRect();
+                var px = (e.clientX - rect.left) * (c.width / (rect.width || 1));
+                var py = (e.clientY - rect.top) * (c.height / (rect.height || 1));
+                var dx = px - 220, dy = py - 188;
+                var ang = Math.atan2(dy, dx) * 180 / Math.PI;
+                rA1.value = String(Math.max(-135, Math.min(-15, ang - 18)));
+                drawRobot();
+              });
+              drawRobot();
+            }
+          };
+
+          document.querySelectorAll('[data-open-project]').forEach(function (card) {
+            card.addEventListener('click', function () { openProject(card.getAttribute('data-open-project')); });
+          });
+          if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+          if (drawer) drawer.addEventListener('click', function (e) { if (e.target === drawer) closeDrawer(); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+        } catch (e) { console.warn(e); }
+
+        /* Canvas Héro — Ondes organiques */
+        try {
+          var hc = document.getElementById('heroCanvas');
+          var heroSec = document.getElementById('accueil');
+          if (hc && hc.getContext && heroSec) {
+            var hCtx = hc.getContext('2d');
+            var mx = 0.5, my = 0.5, t = 0;
+            var sizeHero = function () {
+              var r = hc.getBoundingClientRect();
+              hc.width = Math.round(r.width > 0 ? r.width : window.innerWidth || 1200);
+              hc.height = Math.round(r.height > 0 ? r.height : 640);
+            };
+            sizeHero();
+            window.addEventListener('resize', sizeHero);
+            heroSec.addEventListener('mousemove', function (e) {
+              var r = heroSec.getBoundingClientRect();
+              mx = (e.clientX - r.left) / (r.width || 1);
+              my = (e.clientY - r.top) / (r.height || 1);
+            }, { passive: true });
+            var hCols = ['rgba(27,63,107,0.09)', 'rgba(44,102,96,0.08)', 'rgba(166,90,62,0.08)', 'rgba(122,84,56,0.08)'];
+            var loopHero = function () {
+              var w = hc.width, h = hc.height;
+              if (w > 0 && h > 0) {
+                hCtx.clearRect(0, 0, w, h);
+                for (var i = 0; i < 5; i++) {
+                  hCtx.strokeStyle = hCols[i % hCols.length];
+                  hCtx.lineWidth = 2;
+                  hCtx.beginPath();
+                  var base = h * (0.22 + i * 0.14);
+                  for (var x = 0; x <= w; x += 28) {
+                    var y = base + Math.sin(x * 0.004 + t + i) * 24 + (my - 0.5) * 22 + Math.cos(x * 0.002 + mx * 2) * 14;
+                    if (x === 0) hCtx.moveTo(x, y); else hCtx.lineTo(x, y);
+                  }
+                  hCtx.stroke();
+                }
+              }
+              t += 0.01;
+              requestAnimationFrame(loopHero);
+            };
+            loopHero();
+          }
+        } catch (e) { console.warn(e); }
+
+        /* Canvas Footer — Aquarelle interactive */
+        try {
+          var wc = document.getElementById('watercolorCanvas');
+          var foot = document.getElementById('contact');
+          if (wc && wc.getContext && foot) {
+            var wCtx = wc.getContext('2d');
+            var pal = ['rgba(27,63,107,0.10)', 'rgba(44,102,96,0.09)', 'rgba(166,90,62,0.09)', 'rgba(122,84,56,0.10)'];
+            var sizeWc = function () {
+              var r = wc.getBoundingClientRect();
+              wc.width = Math.round(r.width > 0 ? r.width : window.innerWidth || 1200);
+              wc.height = Math.round(r.height > 0 ? r.height : 460);
+            };
+            sizeWc();
+            window.addEventListener('resize', sizeWc);
+            var blobs = [
+              { x: 0.2, y: 0.3, vx: 0.0004, vy: 0.0003, r: 220, c: pal[0] },
+              { x: 0.5, y: 0.6, vx: -0.0003, vy: 0.0002, r: 240, c: pal[1] },
+              { x: 0.8, y: 0.35, vx: -0.0004, vy: -0.0003, r: 210, c: pal[2] },
+              { x: 0.35, y: 0.8, vx: 0.0003, vy: -0.0002, r: 200, c: pal[3] }
+            ];
+            foot.addEventListener('click', function (e) {
+              var r = wc.getBoundingClientRect();
+              if (r.width > 0 && r.height > 0) {
+                blobs.push({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, vx: 0, vy: 0, r: 170, c: pal[blobs.length % pal.length] });
+                if (blobs.length > 8) blobs.shift();
+              }
+            });
+            var loopWc = function () {
+              var w = wc.width, h = wc.height;
+              if (w > 0 && h > 0) {
+                wCtx.clearRect(0, 0, w, h);
+                blobs.forEach(function (b) {
+                  b.x += b.vx; b.y += b.vy;
+                  if (b.x < 0.1 || b.x > 0.9) b.vx *= -1;
+                  if (b.y < 0.1 || b.y > 0.9) b.vy *= -1;
+                  var cx = b.x * w, cy = b.y * h;
+                  var g = wCtx.createRadialGradient(cx, cy, 0, cx, cy, b.r);
+                  g.addColorStop(0, b.c);
+                  g.addColorStop(1, 'rgba(255,255,255,0)');
+                  wCtx.fillStyle = g;
+                  wCtx.beginPath(); wCtx.arc(cx, cy, b.r, 0, Math.PI * 2); wCtx.fill();
+                });
+              }
+              requestAnimationFrame(loopWc);
+            };
+            loopWc();
+          }
+        } catch (e) { console.warn(e); }
+      }
+
+      if (document.readyState !== 'loading') {
+        init();
+      } else {
+        document.addEventListener('DOMContentLoaded', init);
+      }
+    })();
+  </script>
+</body>
+</html>
